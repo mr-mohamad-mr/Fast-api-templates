@@ -30,6 +30,9 @@ repos:
         language: system
         types: [text]
         files: ^frontend/
+        # The lint script runs inside frontend/ and already checks ./, so repo-root
+        # paths like frontend/package.json would not resolve there (fs/cantRead).
+        pass_filenames: false
 
       - id: local-ruff-check
         name: ruff check
